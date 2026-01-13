@@ -9,6 +9,10 @@ function App() {
   {
     setSelectedProjectID(null)
   }
+  function handleCancelNewProject()
+  {
+    setSelectedProjectID(undefined)
+  }
   let content;
   if(selectedProjectID === undefined)
   {
@@ -16,7 +20,7 @@ function App() {
   }
   else if (selectedProjectID === null)
   {
-    content =<NewProject />
+    content =<NewProject cancel = {handleCancelNewProject} />
   }
   else 
   {

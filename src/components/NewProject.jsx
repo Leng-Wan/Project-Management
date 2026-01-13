@@ -1,4 +1,4 @@
-export default function NewProject()
+export default function NewProject({cancel})
 {
     return(
         <form>
@@ -12,7 +12,7 @@ export default function NewProject()
             <label htmlFor="dueDate">Due Date:</label>
             <input type="date" id="dueDate" name="dueDate"/>
 
-            <button type="button">Cancel</button>
+            <button type="button" onClick={cancel}>Cancel</button>
             <button type="submit">Save</button>
         </form>
     )

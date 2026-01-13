@@ -13,6 +13,19 @@ function App() {
   {
     setSelectedProjectID(undefined)
   }
+
+  function handleSaveNewProject({name, description, dueDate})
+  {
+    setProjects( prevProjects => [...prevProjects,
+      {
+        id: Math.random(),
+        name,
+        description,
+        dueDate
+      }
+    ])
+  setSelectedProjectID(undefined)  
+}
   let content;
   if(selectedProjectID === undefined)
   {
@@ -20,7 +33,7 @@ function App() {
   }
   else if (selectedProjectID === null)
   {
-    content =<NewProject cancel = {handleCancelNewProject} />
+    content =<NewProject cancel = {handleCancelNewProject} save = {handleSaveNewProject} />
   }
   else 
   {

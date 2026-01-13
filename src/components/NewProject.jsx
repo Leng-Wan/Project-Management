@@ -14,7 +14,6 @@ export default function NewProject({cancel, save})
             dueDate: dueDateRef.current.value
         })
     }
-
     return(
         <form>
             <h2>Create New Project</h2>

@@ -30,9 +30,13 @@ function App() {
 
 function handleClickOnProject(projectID)
 {
-    console.log("Clicked project ID:", projectID)
-    console.log("Current projects:", projects)
     setSelectedProjectID(projectID)
+}
+
+function handleDeleteProject(projectID)
+{
+    setProjects(prevProjects => prevProjects.filter(proj => proj.id !== projectID))
+    setSelectedProjectID(undefined)
 }
   let content;
   if(selectedProjectID === undefined)
@@ -45,7 +49,7 @@ function handleClickOnProject(projectID)
   }
   else 
   {
-    content =<ProjectDetails project ={projects.find(proj => proj.id === selectedProjectID)}/>
+    content =<ProjectDetails project ={projects.find(proj => proj.id === selectedProjectID)} handleDeleteProject={handleDeleteProject} />
   }
   return (
     <>

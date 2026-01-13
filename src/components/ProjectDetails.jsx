@@ -1,4 +1,4 @@
-export default function ProjectDetails({project})
+export default function ProjectDetails({project, handleDeleteProject})
 {
     return(
         <section>
@@ -6,6 +6,7 @@ export default function ProjectDetails({project})
             <p><strong>Project Name:</strong> {project.name}</p>
             <p><strong>Project Description:</strong> {project.description}</p>
             <p><strong>Due Date:</strong> {project.dueDate}</p>
+            <button onClick={() => handleDeleteProject(project.id)}>Delete Project</button>
         </section>
     )
 }

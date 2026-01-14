@@ -22,7 +22,8 @@ function App() {
         id: Math.random(),
         name,
         description,
-        dueDate
+        dueDate,
+        tasks:[]
       }
     ])
   setSelectedProjectID(undefined)  
@@ -38,6 +39,17 @@ function handleDeleteProject(projectID)
     setProjects(prevProjects => prevProjects.filter(proj => proj.id !== projectID))
     setSelectedProjectID(undefined)
 }
+
+function handleAddingTask(projectID, taskName)
+{
+    setProjects (prevProjects => prevProjects.map(proj => {
+      if(proj.id === projectID)
+      {
+        return {...proj, tasks: [...proj.tasks, {name: taskName}]}
+      }
+      return proj
+    }))
+}
   let content;
   if(selectedProjectID === undefined)
   {
@@ -49,7 +61,8 @@ function handleDeleteProject(projectID)
   }
   else 
   {
-    content =<ProjectDetails project ={projects.find(proj => proj.id === selectedProjectID)} handleDeleteProject={handleDeleteProject} />
+    content =<ProjectDetails project ={projects.find(proj => proj.id === selectedProjectID)} handleDeleteProject={handleDeleteProject}  
+    handleAddingTask={handleAddingTask} />
   }
   return (
     <>

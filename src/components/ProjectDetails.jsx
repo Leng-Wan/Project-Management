@@ -6,6 +6,7 @@ export default function ProjectDetails({project, handleDeleteProject, handleAddi
     {
         event.preventDefault()
         handleAddingTask(project.id, taskNameRef.current.value)
+        taskNameRef.current.value = ''
     }
     function showingTasks()
     {

@@ -1,5 +1,5 @@
 import {useState, useRef} from 'react'
-export default function ProjectDetails({project, handleDeleteProject, handleAddingTask})
+export default function ProjectDetails({project, handleDeleteProject, handleAddingTask, handleDeletingTask})
 {
     const taskNameRef = useRef()
     function addingTasks(event)
@@ -16,7 +16,7 @@ export default function ProjectDetails({project, handleDeleteProject, handleAddi
         return (
             <ul>
                 {project.tasks.map(task => (
-                    <li key={task.name}>{task.name}</li>
+                    <li key={task.name}>{task.name} <button onClick={() => handleDeletingTask(project.id, task.name)}>Clear</button></li>
                 ))}
             </ul>
         )   

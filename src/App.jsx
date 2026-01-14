@@ -50,6 +50,17 @@ function handleAddingTask(projectID, taskName)
       return proj
     }))
 }
+
+function handleDeletingTask(projectID, taskName)
+{
+  setProjects (prevProjects => prevProjects.map(proj => {
+    if(proj.id === projectID)
+    {
+      return {...proj, tasks: proj.tasks.filter(task => task.name !== taskName)}
+    }
+    return proj
+  }))
+}
   let content;
   if(selectedProjectID === undefined)
   {
@@ -62,7 +73,7 @@ function handleAddingTask(projectID, taskName)
   else 
   {
     content =<ProjectDetails project ={projects.find(proj => proj.id === selectedProjectID)} handleDeleteProject={handleDeleteProject}  
-    handleAddingTask={handleAddingTask} />
+    handleAddingTask={handleAddingTask} handleDeletingTask={handleDeletingTask} />
   }
   return (
     <>

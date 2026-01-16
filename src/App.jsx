@@ -76,11 +76,13 @@ function handleDeletingTask(projectID, taskName)
     handleAddingTask={handleAddingTask} handleDeletingTask={handleDeletingTask} />
   }
   return (
-    <>
-      <h1 className="my-8 text-center text-5xl font-bold">Project Management</h1>
+    <main className="h-screen flex gap-8">
+      {/* <h1 className="my-8 text-center text-5xl font-bold">Project Management</h1> */}
       <Sidebar NewProject={handleCreatingNewProject} handleClickOnProject={handleClickOnProject} projectLists={projects} />
-      {content}
-    </>
+      <div className="flex-1 p-8">
+        {content}
+      </div>
+    </main>
   );
 }
 
